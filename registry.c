@@ -31,7 +31,7 @@ static size_t total_ref_count  = 0;
  */
 void register_topic(struct Subcommand *cmd)
 {
-    if(!cmd)
+    if(!cmd || find_subcommand(cmd->name) !=nullptr)
         return;
 
     cmd->next = subcommand_head;
@@ -40,10 +40,13 @@ void register_topic(struct Subcommand *cmd)
 }
 
 /**
- * Find a registered topic by name, or retun nullptr if not found
+ * Find a registered topic by name, or return nullptr if not found
  */
 const struct Subcommand *find_subcommand(const char *name)
 {
+    if (!name)
+        return nullptr;
+
     const struct Subcommand *curr = subcommand_head;
 
     while (curr != nullptr) {
@@ -119,7 +122,7 @@ void print_help(void)
 }
 
 /**
- * Print a box-drawn table of qref entry with dynamic sizeed columns
+ * Print detailed view for a songle Qref, or a category-grouped list for multiple matches.
  */
 void print_qrefs(const struct Qref *const *items, size_t count, const char *title)
 {
@@ -149,18 +152,17 @@ void print_qrefs(const struct Qref *const *items, size_t count, const char *titl
 
     const char *last_cat = nullptr;
     for (size_t i = 0; i < count; i++) {
+        const char *cat = items[i]->category ? items[i]->category : "Uncategorized";
 
-        if(!last_cat || strcmp(last_cat, items[i]->category) != 0) {
-
+        if(!last_cat || strcmp(last_cat, cat) != 0) {
             if(last_cat != nullptr)
                 puts("");
 
-            for (const char *p = items[i]->category; *p; p++)
+            for (const char *p = cat; *p; p++)
                 putchar(toupper((unsigned char) *p));
 
             puts(":");
-
-            last_cat = items[i]->category;
+            last_cat = cat;
         }
         else 
             puts(""); 
