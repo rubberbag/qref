@@ -25,8 +25,8 @@
 
 #include "qref.h"
 
-#define FNV_OFFSET_BASIS    2166136261u;
-#define FNV_PRIME           16777619u;
+#define FNV_OFFSET_BASIS    2166136261u
+#define FNV_PRIME           16777619u
 
 struct KeyEntry {
     const char *key;
@@ -66,6 +66,9 @@ static bool str_ieq(const char *a, const char *b)
     return *a == *b;
 }
 
+/**
+ * Return true if two null-terminated strings match according to given casemode
+ */
 static bool str_matches(const char *a, const char *b, enum CaseMode mode)
 {
     if (mode == CASE_SENSITIVE)
@@ -76,14 +79,13 @@ static bool str_matches(const char *a, const char *b, enum CaseMode mode)
 
 /**
  * Build an exact-sized hash table table on the stack for the givrn scope ( or all
- * registered topics if scope if nullptr), preferring exact case matches before
- * falling back to case-insensetive matches
+ * registered topics if scope if nullptr), matching entries of each entry's configured casemode
  */
 int lookup_and_print( const char *term, const struct Subcommand *scope)
 {
 
     if (!term) {
-        fprintf(stderr,"Error: term cannot be nullptr");
+        fprintf(stderr,"Error: term cannot be nullptr\n");
         return EXIT_FAILURE;
     }
 
