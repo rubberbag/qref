@@ -11,7 +11,7 @@ TARGET  	:= $(BUILD_DIR)/qref
 SRCS 		:= qref.c registry.c lookup.c $(wildcard topics/*.c)
 OBJS 		:= $(patsubst %.c,$(BUILD_DIR)/%.o,$(SRCS))
 
-.PHONY: all clean run
+.PHONY: all clean run format
 
 all: $(TARGET)
 
@@ -29,3 +29,6 @@ clean:
 
 run: all
 	./$(TARGET)
+
+format:
+	clang-format -i -style=file $(SRCS)
