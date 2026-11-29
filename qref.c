@@ -26,7 +26,8 @@ static bool force_global = false;
 const struct Subcommand *scope = nullptr;
 const char *term = nullptr;
 
-int main(int argc, char **argv) {
+int main(int argc, char **argv)
+{
     if (argc < 2) {
         print_help();
         return EXIT_SUCCESS;

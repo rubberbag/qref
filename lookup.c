@@ -36,7 +36,8 @@ struct KeyEntry {
 /**
  * Compute a 32-bit FNV-la hash for a null-terminated string.
  */
-static uint32_t hash_str_lower(const char *str) {
+static uint32_t hash_str_lower(const char *str)
+{
     assert(str != nullptr);
 
     uint32_t hash = FNV_OFFSET_BASIS;
@@ -52,7 +53,8 @@ static uint32_t hash_str_lower(const char *str) {
 /**
  * Return true if two null-terminated strings match ignoring ascii case.
  */
-static bool str_ieq(const char *a, const char *b) {
+static bool str_ieq(const char *a, const char *b)
+{
     while (*a && *b) {
         if (tolower((unsigned char)*a) != tolower((unsigned char)*b))
             return false;
@@ -67,7 +69,8 @@ static bool str_ieq(const char *a, const char *b) {
 /**
  * Return true if two null-terminated strings match according to given casemode
  */
-static bool str_matches(const char *a, const char *b, enum CaseMode mode) {
+static bool str_matches(const char *a, const char *b, enum CaseMode mode)
+{
     if (mode == CASE_SENSITIVE)
         return strcmp(a, b) == 0;
 
@@ -79,7 +82,8 @@ static bool str_matches(const char *a, const char *b, enum CaseMode mode) {
  * all registered topics if scope if nullptr), matching entries of each entry's
  * configured casemode
  */
-int lookup_and_print(const char *term, const struct Subcommand *scope) {
+int lookup_and_print(const char *term, const struct Subcommand *scope)
+{
 
     if (!term) {
         fprintf(stderr, "Error: term cannot be nullptr\n");

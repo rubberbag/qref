@@ -28,7 +28,8 @@ static size_t total_ref_count = 0;
 /**
  * Prepend a  topic subcommand to the global registry linked list.
  */
-void register_topic(struct Subcommand *cmd) {
+void register_topic(struct Subcommand *cmd)
+{
     if (!cmd || find_subcommand(cmd->name) != nullptr)
         return;
 
@@ -40,7 +41,8 @@ void register_topic(struct Subcommand *cmd) {
 /**
  * Find a registered topic by name, or return nullptr if not found
  */
-const struct Subcommand *find_subcommand(const char *name) {
+const struct Subcommand *find_subcommand(const char *name)
+{
     if (!name)
         return nullptr;
 
@@ -73,7 +75,8 @@ const struct Subcommand *registry_head(void) { return subcommand_head; }
 /**
  * Print the program verison and copyright line
  */
-void print_version(void) {
+void print_version(void)
+{
     printf(
         "qref v%s\n"
         "Copyright (C) 2026 Philip Nerison Boadu\n"
@@ -86,7 +89,8 @@ void print_version(void) {
 /**
  * Print the program help
  */
-void print_help(void) {
+void print_help(void)
+{
     const struct Subcommand *curr = subcommand_head;
 
     puts("\nUsage: qref [topic] <term>");
@@ -114,7 +118,8 @@ void print_help(void) {
  */
 void print_qrefs(const struct Qref *const *items,
                  size_t count,
-                 const char *title) {
+                 const char *title)
+{
     if (!items || count == 0)
         return;
 
