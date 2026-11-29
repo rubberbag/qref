@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-VERSION 	:= 0.1.2
+VERSION 	:= 0.1.3
 
 CC 			:= gcc
 CFLAGS 		:= -Wall -Wextra -Wpedantic -Wno-missing-field-initializers -std=gnu23 -I. -DPROGRAM_VERSION=\"$(VERSION)\"
